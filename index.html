@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Image Preview Gallery</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #0f0f0f;
+      --surface: #1a1a1a;
+      --border: #2a2a2a;
+      --accent: #c9a96e;
+      --text: #f0ece4;
+      --muted: #6b6b6b;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'DM Sans', sans-serif;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 60px 20px;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 60px;
+    }
+
+    header h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 5vw, 3.5rem);
+      letter-spacing: -0.02em;
+      color: var(--text);
+    }
+
+    header h1 span {
+      color: var(--accent);
+    }
+
+    header p {
+      margin-top: 10px;
+      color: var(--muted);
+      font-size: 0.95rem;
+      font-weight: 300;
+      letter-spacing: 0.05em;
+    }
+
+    /* ── PREVIEW DISPLAY ── */
+    #image {
+      width: min(700px, 100%);
+      height: 380px;
+      background-color: var(--surface);
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Playfair Display', serif;
+      font-size: 1.15rem;
+      color: var(--muted);
+      letter-spacing: 0.03em;
+      position: relative;
+      overflow: hidden;
+      transition: border-color 0.3s ease;
+      margin-bottom: 50px;
+    }
+
+    #image::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(0,0,0,0.6) 0%, transparent 60%);
+      opacity: 0;
+      transition: opacity 0.4s ease;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    #image.active::before { opacity: 1; }
+    #image.active { border-color: var(--accent); }
+
+    #image .caption {
+      position: absolute;
+      bottom: 20px;
+      left: 24px;
+      font-family: 'Playfair Display', serif;
+      font-size: 1.4rem;
+      color: #fff;
+      z-index: 2;
+      opacity: 0;
+      transform: translateY(8px);
+      transition: opacity 0.35s ease, transform 0.35s ease;
+    }
+
+    #image.active .caption {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ── THUMBNAIL GRID ── */
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 14px;
+      width: min(700px, 100%);
+    }
+
+    .gallery img {
+      width: 100%;
+      aspect-ratio: 1;
+      object-fit: cover;
+      border-radius: 3px;
+      border: 2px solid transparent;
+      cursor: pointer;
+      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+      display: block;
+    }
+
+    .gallery img:hover {
+      transform: scale(1.04);
+      border-color: var(--accent);
+      box-shadow: 0 8px 30px rgba(0,0,0,0.5);
+    }
+
+    footer {
+      margin-top: 70px;
+      color: var(--muted);
+      font-size: 0.78rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Photo <span>Gallery</span></h1>
+    <p>Hover over a thumbnail to preview</p>
+  </header>
+
+  <!-- PREVIEW AREA -->
+  <div id="image">
+    <span class="default-text">Hover over an image below to display here.</span>
+    <span class="caption"></span>
+  </div>
+
+  <!-- THUMBNAILS -->
+  <div class="gallery">
+    <img
+      src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=600&q=80"
+      alt="Mountain Sunrise"
+      onmouseover="upDate(this)"
+      onmouseout="undo()"
+    />
+    <img
+      src="https://images.unsplash.com/photo-1511884642898-4c92249e20b6?w=600&q=80"
+      alt="Forest Path"
+      onmouseover="upDate(this)"
+      onmouseout="undo()"
+    />
+    <img
+      src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=600&q=80"
+      alt="Tropical Beach"
+      onmouseover="upDate(this)"
+      onmouseout="undo()"
+    />
+    <img
+      src="https://images.unsplash.com/photo-1519681393784-d120267933ba?w=600&q=80"
+      alt="Snowy Peaks"
+      onmouseover="upDate(this)"
+      onmouseout="undo()"
+    />
+    <img
+      src="https://images.unsplash.com/photo-1469474968028-56623f02e42e?w=600&q=80"
+      alt="Golden Valley"
+      onmouseover="upDate(this)"
+      onmouseout="undo()"
+    />
+    <img
+      src="https://images.unsplash.com/photo-1500534314209-a25ddb2bd429?w=600&q=80"
+      alt="Desert Dunes"
+      onmouseover="upDate(this)"
+      onmouseout="undo()"
+    />
+  </div>
+
+  <footer>Image Preview Assignment &mdash; GitHub Pages</footer>
+
+  <script>
+    const imageDiv     = document.getElementById('image');
+    const captionEl    = imageDiv.querySelector('.caption');
+    const defaultText  = imageDiv.querySelector('.default-text');
+
+    function upDate(previewPic) {
+      // Show the background image
+      imageDiv.style.backgroundImage = "url('" + previewPic.src + "')";
+
+      // Update caption text with the alt attribute
+      captionEl.textContent = previewPic.alt;
+
+      // Hide the default placeholder text
+      defaultText.style.display = 'none';
+
+      // Activate overlay styling
+      imageDiv.classList.add('active');
+    }
+
+    function undo() {
+      // Remove the background image
+      imageDiv.style.backgroundImage = "url('')";
+
+      // Clear the caption
+      captionEl.textContent = '';
+
+      // Restore the placeholder text
+      defaultText.style.display = '';
+
+      // Remove active styling
+      imageDiv.classList.remove('active');
+    }
+  </script>
+</body>
+</html>
